@@ -2,6 +2,8 @@
 
 [![Coverage Status](https://coveralls.io/repos/github/lukka/run-vcpkg/badge.svg?branch=main)](https://coveralls.io/github/lukka/run-vcpkg?branch=main)
 
+[![Open Source Maintenance Fee](https://img.shields.io/badge/Open%20Source%20Maintenance%20Fee-Sponsor-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/lukka)
+
 - [Important: **run-vcpkg@v11 requirements**](#important-run-vcpkgv11-requirements)
 - [Quickstart with a C++ project template](#quickstart-with-a-c-project-template)
 - [The **run-vcpkg@v11** action](#the-run-vcpkgv11-action)
@@ -14,6 +16,7 @@
     - [Usage of github.workspace in multi platform workflows](#usage-of-githubworkspace-in-multi-platform-workflows)
   - [Samples](#samples)
   - [Who is using `run-vcpkg`](#who-is-using-run-vcpkg)
+- [Sponsoring / Open Source Maintenance Fee](#sponsoring--open-source-maintenance-fee)
 - [License](#license)
 - [Disclaimer](#disclaimer)
 - [Contributing](#contributing)
@@ -285,6 +288,14 @@ _Checkmarks_ indicates whether the samples "uses" or specifies the thing in the 
 ## Who is using `run-vcpkg`
 
 [This graph](https://lukka.github.io/graph/graph.html) shows the list of public repositories with more than 25 stars using `run-vcpkg`.
+
+<br>
+
+# Sponsoring / Open Source Maintenance Fee
+
+This action is free and open source under the [MIT License](LICENSE.txt).
+
+If your organization uses `get-cmake`, `run-cmake`, or `run-vcpkg` in revenue-generating work, you are invited to support ongoing maintenance by paying the [Open Source Maintenance Fee](https://opensourcemaintenancefee.org) via [GitHub Sponsors](https://github.com/sponsors/lukka). One sponsorship covers all three actions.
 
 <br>
 

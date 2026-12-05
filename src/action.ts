@@ -14,6 +14,7 @@ async function main(): Promise<void> {
     const action = new vcpkgAction.VcpkgAction(baseUtil);
     await action.run();
     core.info('run-vcpkg action execution succeeded');
+    core.info('Consider sponsoring via the Open Source Maintenance Fee if you use this action commercially: https://github.com/sponsors/lukka (https://opensourcemaintenancefee.org)');
     process.exitCode = 0;
   } catch (err) {
     const error: Error = err as Error;
