@@ -96,6 +96,39 @@ afterEach(() => {
 afterAll(async () => {
 });
 
+describe('default log collection', () => {
+    const action = fs.readFileSync(path.join(__dirname, '../action.yml'), 'utf8');
+    const defaultValue = /^  logCollectionRegExps:\r?\n    default: (.+)$/m.exec(action);
+    if (!defaultValue) {
+        throw new Error('Missing logCollectionRegExps default in action.yml');
+    }
+    const defaultRegExps: string = JSON.parse(defaultValue[1]);
+
+    function collectLogFiles(output: string): string[] {
+        const logs: string[] = [];
+        const collector = new baseutil.LogFileCollector(baseUtil.baseLib, defaultRegExps.split(';'), log => logs.push(log));
+        collector.handleOutput(Buffer.from(output));
+        return logs;
+    }
+
+    test.each([
+        ['third_party/vcpkg/buildtrees/zlib/config-x64-linux.log', ''],
+        ['vcpkg/buildtrees/zlib/config-x64-linux.log', 'Build failed:\r\n    '],
+        ['./vcpkg/buildtrees/zlib/config-x64-linux.log', 'Build failed:\n    '],
+        ['../vcpkg/buildtrees/zlib/config-x64-linux.log', 'Build failed:\n    '],
+        ['/work tree/vcpkg/buildtrees/zlib/config-x64-linux.log', 'Build failed:\n    '],
+        ['C:\\work\\vcpkg\\buildtrees\\zlib\\config-x64-windows.log', 'Build failed:\r\n    '],
+    ])('collects %s', (logPath, prefix) => {
+        expect(collectLogFiles(`${prefix}${logPath}\n`)).toEqual([logPath]);
+    });
+
+    test('ignores paths embedded in CMake diagnostics', () => {
+        const output = '-- Loading CMake variables from /work/vcpkg/buildtrees/zlib/vars.cmake.log\n'
+            + '-- Loading CMake variables from third_party/vcpkg/buildtrees/zlib/vars.cmake.log\n';
+        expect(collectLogFiles(output)).toEqual([]);
+    });
+});
+
 test('run-vcpkg: basic run no exception', async () => {
     // Arrange.
     process.env[`INPUT_${vcpkgaction.additionalCachedPathsInput.toUpperCase()}`] = "/a/path/";
